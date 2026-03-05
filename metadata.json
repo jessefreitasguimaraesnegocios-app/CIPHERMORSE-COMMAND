@@ -1,0 +1,5 @@
+{
+  "name": "CipherMorse Military Comms",
+  "description": "Secure military-inspired communication tool with Morse code encoding, scrambling, and access code protection. Supports English and Portuguese with audio input.",
+  "requestFramePermissions": ["microphone"]
+}

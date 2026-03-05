@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-military-green: #2d3428;
+  --color-military-olive: #4b5340;
+  --color-military-tan: #c2b280;
+  --color-military-black: #1a1c18;
+  --color-military-accent: #d4af37;
+}
+
+@layer base {
+  body {
+    @apply bg-military-black text-military-tan font-sans antialiased;
+  }
+}
+
+.military-border {
+  @apply border border-military-olive/40 relative;
+}
+
+.military-border::before {
+  content: '';
+  @apply absolute -top-px -left-px w-2 h-2 border-t border-l border-military-accent;
+}
+
+.military-border::after {
+  content: '';
+  @apply absolute -bottom-px -right-px w-2 h-2 border-b border-r border-military-accent;
+}
+
+.military-panel {
+  @apply bg-military-green/20 backdrop-blur-sm border border-military-olive/30 p-4;
+}
+
+.scanline {
+  width: 100%;
+  height: 100px;
+  z-index: 10;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(212, 175, 55, 0.05) 50%, rgba(0, 0, 0, 0) 100%);
+  opacity: 0.1;
+  position: absolute;
+  bottom: 100%;
+  animation: scanline 6s linear infinite;
+}
+
+@keyframes scanline {
+  0% { bottom: 100%; }
+  100% { bottom: -100px; }
+}
